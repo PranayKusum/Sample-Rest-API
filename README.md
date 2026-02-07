@@ -293,49 +293,6 @@ docker-compose up
 - JPA entity mapped to database table
 - Should have validation annotations like `@NotNull`, `@NotBlank` on fields
 
-## Entity Example (Items.java)
-
-```java
-package com.demo.entity;
-
-import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-
-@Entity
-@Table(name = "items")
-public class Items {
-    
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
-    
-    @NotBlank(message = "Name is required")
-    private String name;
-    
-    @NotBlank(message = "Description is required")
-    private String description;
-    
-    @NotNull(message = "Price is required")
-    private Double price;
-    
-    @NotNull(message = "Quantity is required")
-    private Integer quantity;
-    
-    // Constructors, Getters, Setters
-    public Items() {}
-    
-    public Items(String name, String description, Double price, Integer quantity) {
-        this.name = name;
-        this.description = description;
-        this.price = price;
-        this.quantity = quantity;
-    }
-    
-    // Getters and Setters...
-}
-```
-
 ## Properties Configuration
 
 **application.properties:**
